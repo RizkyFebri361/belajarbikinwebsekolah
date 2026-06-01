@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda - Web sekolah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-image: url(logo.png);
+      background-color: rgba(255,255,255,0.6);
+      background-blend-mode: lighten;
+      background-size: cover;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #264653;
+      color: #fff;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #f4a261;
+    }
+
+    .hero {            
+      color: #fff;
+      padding: 140px 30px;
+      text-align: center;
+      animation: fadeIn 1s ease-out;
+    }
+
+    .hero h2 {
+      color: black;
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+    }
+
+    .hero a {
+      display: inline-block;
+      background: #f4a261;
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .hero a:hover {
+      background: #e76f51;
+    }
+
+    .content {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      animation: slideUp 0.8s ease-out;
+    }
+
+    .content h3 {
+      font-size: 2rem;
+      color: #264653;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .content p {
+      text-align: center;
+      font-size: 1.05rem;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    footer {
+      background: #264653;
+      color: #fff;
+      text-align: center;
+      padding: 25px 15px;
+      margin-top: 80px;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      nav a {
+        margin-left: 12px;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SMKN 1 LOSS</h1>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="artikel.html">Artikel</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Selamat Datang di SMKN 1 LOSS</h2>
+    <p>Ayo Daftarkan sekarang di SMKN 1 LOSS.</p>
+    <a href="artikel.html">Lihat Artikel Sekolah</a>
+  </section>
+
+  <section class="content">
+    <h3>Tentang Website Ini</h3>
+    <p>
+      Selamat Datang di Website Resmi SMKN 1 LOSS
+Sekolah Menengah Kejuruan Negeri 1 LOSS adalah lembaga pendidikan vokasi yang berkomitmen mencetak generasi unggul, berkarakter, dan siap kerja.
+Kami menyediakan berbagai program keahlian yang sesuai dengan kebutuhan industri dan dunia kerja saat ini.
+    </p>
+  </section>
+
+  <footer>
+    &copy; 2025 Web SMK Negri 1 LOSS. 
+  </footer>
+</body>
+</html>

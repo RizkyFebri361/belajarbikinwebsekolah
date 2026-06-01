@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artikel Sekolah</title>
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --accent: #f39c12;
+      --light: #ecf0f1;
+      --white: #ffffff;
+      --text: #333;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f7f9fb;
+      color: var(--text);
+    }
+
+    header {
+      background-color: var(--primary);
+      padding: 20px;
+      color: var(--white);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .menu a {
+      color: var(--white);
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+    }
+
+    .menu a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .articles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .meta {
+      padding: 15px;
+    }
+
+    .meta h3 {
+      margin: 0 0 8px;
+    }
+
+    .meta p {
+      color: #555;
+      font-size: 0.9rem;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .overlay:target {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 12px;
+      max-width: 800px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .modal img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .modal h2 {
+      margin-top: 0;
+    }
+
+    .close {
+      position: absolute;
+      top: 12px;
+      right: 20px;
+      font-size: 1.5rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 40px 0;
+      background: var(--white);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    table th, table td {
+      border: 1px solid #ccc;
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    table th {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+
+    caption {
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    footer {
+      background-color: var(--primary);
+      color: var(--white);
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .modal img {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo"><strong>Sekolah</strong></div>
+      <div class="menu">
+        <a href="index.html">Beranda</a>
+        <a href="profil.html">Profil</a>
+        <a href="artikel.html">Artikel</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Artikel Tentang Smk</h1>
+    <p>Klik gambar atau judul untuk melihat informasi lengkap.</p>
+
+    <section class="articles">
+      <a href="#modal-org1" class="card">
+        <img src="org1.jpg" alt="org1">
+        <div class="meta">
+          <h3>Gelar Sekolah</h3>
+          <p>SMKN 1 LOSS Berakreditasi A Dengan status Negri.</p>
+        </div>
+      </a>
+
+      <a href="#modal-org2" class="card">
+        <img src="org2.jpg" alt="org2">
+        <div class="meta">
+          <h3>Tentang Sekolah</h3>
+          <p>SMK NEGRI 1 LOSS berdiri pada tahun 2025 di kota losscity.</p>
+        </div>
+      </a>
+
+      <a href="#modal-org3" class="card">
+        <img src="org3.jpg" alt="org3">
+        <div class="meta">
+          <h3>Prestasi Sekolah</h3>
+          <p>SMK 1 LOSS pernah menjuari beberapa lomba.</p>
+        </div>
+      </a>
+    </section>
+
+
+    <div id="modal-org1" class="overlay">
+      <div class="modal">
+        <a href="#" class="close">&times;</a>
+        <h2>Gelar Sekolah</h2>
+  <p>Gelar Sekolah
+
+<ul>SMK Negeri 1 Loss merupakan sekolah menengah kejuruan berstatus negeri dengan jenjang pendidikan menengah kejuruan yang setara dengan SMA. Sebagai lembaga pendidikan vokasi, sekolah ini berkomitmen mencetak lulusan yang siap kerja, berkarakter, dan mampu bersaing di dunia industri maupun melanjutkan pendidikan ke jenjang lebih tinggi.
+
+Dengan perolehan akreditasi A, SMK Negeri 1 Loss diakui memiliki mutu pendidikan yang sangat baik, meliputi kualitas tenaga pendidik, kurikulum, sarana prasarana, serta proses pembelajaran. Status akreditasi ini menjadi bukti nyata bahwa sekolah telah memenuhi standar nasional pendidikan dan dipercaya masyarakat sebagai pilihan utama dalam menempuh pendidikan kejuruan.</ul></p>      <
+</div>
+    </div>
+
+  <div id="modal-org2" class="overlay">
+      <div class="modal">
+        <a href="#" class="close">&times;</a>
+        <h2>Tentang Sekolah</h2>
+       <p>Tentang Sekolah
+
+<ul> Tentang SMK Negeri 1 Loss </ul>
+SMK Negeri 1 Loss adalah salah satu sekolah menengah kejuruan yang berkomitmen mencetak lulusan yang kompeten, berkarakter, dan siap menghadapi dunia kerja maupun melanjutkan pendidikan ke jenjang yang lebih tinggi.
+
+Sejak berdiri, SMK Negeri 1 Loss terus berkembang menjadi lembaga pendidikan yang unggul dalam bidang kejuruan dengan dukungan tenaga pendidik profesional, sarana dan prasarana yang memadai, serta kurikulum yang relevan dengan kebutuhan industri.
+
+Visi
+
+<ul>Menjadi sekolah menengah kejuruan yang unggul dalam prestasi, berkarakter, dan berdaya saing di era global.</ul>
+
+Misi
+
+<ul>1. Menyelenggarakan pendidikan dan pelatihan kejuruan yang berkualitas sesuai dengan perkembangan teknologi.</ul>
+<ul>2. Membentuk peserta didik yang beriman, berakhlak mulia, dan berdisiplin tinggi.</ul>
+<ul>3. Menjalin kerja sama dengan dunia usaha dan dunia industri (DUDI).</ul>
+<ul>4. Meningkatkan keterampilan serta kompetensi lulusan agar siap bersaing di dunia kerja maupun berwirausaha.</ul>
+
+Program Keahlian
+
+SMK Negeri 1 Loss memiliki beberapa jurusan/program keahlian yang sesuai dengan kebutuhan industri, di antaranya:
+
+<li>Teknik Komputer dan Jaringan</li>
+<li>Akuntansi</li>
+<li>Otomotif</li>
+<li>Pengembang Perangkat Lunak dan Gim</li></p>
+      </div>
+    </div>
+
+   
+    <div id="modal-org3" class="overlay">
+      <div class="modal">
+        <a href="#" class="close">&times;</a>
+        <h2>Prestasi Sekolah</h2>
+       
+        <p>Prestasi Sekolah
+
+<ul>Prestasi Sekolah</ul>
+
+SMK Negeri 1 Loss tidak hanya berfokus pada pengembangan keterampilan kejuruan, tetapi juga aktif meraih prestasi baik di tingkat lokal, regional, maupun nasional. Prestasi ini menjadi bukti nyata komitmen sekolah dalam membimbing siswa agar unggul dalam berbagai bidang.
+
+Beberapa prestasi yang pernah diraih antara lain:
+
+<li>Juara 1 Lomba Kompetensi Siswa (LKS) tingkat kabupaten di bidang [contoh: Teknik Komputer dan Jaringan].</li>
+
+<li> Harapan 2 Olimpiade Akuntansi tingkat provinsi.</li>
+
+<li>Tim volly SMK Negeri 1 Loss berhasil meraih Juara 2 pada turnamen antar-SMK se-kabupaten.</li>
+
+<li>Perwakilan siswa berhasil lolos seleksi Program Magang ke Jepang melalui kerja sama dengan industri mitra.</li>
+
+<li>Beberapa karya inovasi siswa berhasil masuk 10 besar lomba kreativitas tingkat provinsi.</li>
+
+Prestasi-prestasi tersebut menjadi motivasi bagi seluruh warga sekolah untuk terus meningkatkan kualitas, baik dalam bidang akademik, keterampilan kejuruan, maupun kegiatan ekstrakurikuler.</p>      </div>
+   </div>
+
+    <table>
+      <caption>Nama-nama ekstrakulikuler</caption>
+      <thead>
+        <tr>
+          <th>Ekstrakulikuler</th>
+          <th>Lokasi</th>
+          <th>Hari dan Jam</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Paskibra</td>
+          <td>Di sekolah</td>
+          <td>Senin Sesudah pulang sekolah pukul 15:50</td>
+        </tr>
+        <tr>
+          <td>Pramuka</td>
+          <td>Di sekolah</td>
+          <td>Jum'at pukul 15:00-16:00</td>
+        </tr>
+        <tr>
+          <td>Futsal</td>
+          <td>Jl lossred no 2 Blok A</td>
+          <td>Sabtu pukul 18:20-20:00</td>
+        </tr>
+        <tr>
+          <td>Volly</td>
+          <td>Jl. lossbblue II</td>
+          <td>Sabtu 10:00-12:00</td>
+        </tr>
+        <tr>
+          <td>Basket</td>
+          <td>Di sekolah</td>
+          <td>Rabu sesudah pulang sekolah</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <p>© 2025 Sekolah. Dibuat oleh Pelajar XI PPLG 2</p>
+  </footer>
+
+</body>
+</html>
